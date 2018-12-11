@@ -61,6 +61,8 @@ They both set `sending = true`, increase `sentParticles += minNum * particleMult
 
 See: [Unity ParticleSystem.Emit()](https://docs.unity3d.com/ScriptReference/ParticleSystem.Emit.html)
 
+![Run](https://people.rit.edu/dms7827/images/Run12Gif10x.gif)
+
 ### Update
 #### Setup 
 After checking if `sending == true` it makes sure the particle system is playing `if (part.isPaused) { part.Play(); }`
