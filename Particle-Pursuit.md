@@ -46,7 +46,6 @@ They both set `sending = true`, increase `sentParticles += minNum * particleMult
 
 ## Relevant Code
 Note: Use of access modifiers was due to external and inheriting classes. Some irrelevant code was also left out. 
-
 ```
 [SerializeField] private float particleSpeed;
 private const int particleMultiplier = 3;
@@ -146,11 +145,9 @@ protected void MoveParticles()
           part.SetParticles(particles, numParticles); //apply changes to particle system
      }
 }
-
-
 ```
 
-
+The final verison of this script can be found [Here](https://github.com/Dayn9/TheItch/blob/master/PlatformerBase/Assets/Scripts/Object/BloodParticle.cs)
 
 
 
