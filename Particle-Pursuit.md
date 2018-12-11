@@ -40,9 +40,26 @@ The first Transform version sets `moving = false` the **stillTarget** while the 
 
 They both set `sending = true`, increase `sentParticles += minNum * particleMultiplier;`, and emit particles `part.Emit(minNum * particleMultiplier);`
 
-### Update 
+### Update
+#### Setup 
+After checking if `sending == true` it makes sure the particle system is playing `if (part.isPaused) { part.Play(); }`
 
+the Vector2 target is set by either the `stillTarget.transform.position` or by `movingTarget.transform.position + (Vector3)movingTarget.MoveVelocity' This allow the particles to pursue the **future position** of a moving target
 
+`part.GetParticles(particles)` is then used to get the particle data and return the number of active particles which are then looped over 
+#### Reynold's Seek and Pursuit 
+for each individual `ParticleSystem.Particle particle = particles[i];` a move vector from it's current `particle.position` to the target is calculated. 
+
+That move vector is then used to calculate a new `particle.velocity += ((moveVector.normalized * particleSpeed) - particle.velocity) * Time.deltaTime;`
+
+when the particle is close enough to the target it's `particle.remainingLifetime = 0;` and `particle.velocity = Vector3.zero;`. sent particles is also decremented to keep track of how many particles have arrived
+
+#### Final steps 
+In order to apply the changes to the individual particle it must be assigned back into `particles[i] = particle;`
+
+One final check is made it see if `sentParticles <= 0`, in which case `sending = false;` and `part.Stop();` just in case
+
+To apply changes to the actual particle system `part.SetParticles(particles, numParticles);` and the new particle velocities are set
 
 ## Relevant Code
 Note: Use of access modifiers was due to external and inheriting classes. Some irrelevant code was also left out. 
@@ -111,7 +128,7 @@ protected void MoveParticles()
 {
      if (sending)
      {
-          if (part.isPaused) { part.Play();  }
+          if (part.isPaused) { part.Play(); }
 
           //loop through all particles
           int numParticles = part.GetParticles(particles); 
