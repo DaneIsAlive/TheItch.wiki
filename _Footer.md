@@ -1,1 +1,3 @@
-Check out a [Free Demo](https://people.rit.edu/dms7827/games/TheItch/Build/index.html "Demo") of the game on my personal website. 
+[Project Site](https://people.rit.edu/dms7827/theItch.html)
+
+[Trello](https://trello.com/b/McqO6zw9/the-itch)
