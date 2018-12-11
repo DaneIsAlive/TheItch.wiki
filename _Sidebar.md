@@ -1,1 +1,1 @@
-![screenshot](https://people.rit.edu/dms7827/images/theItchScreenshot3.png)
+![Flower](https://people.rit.edu/dms7827/images/Flower10x.png)
