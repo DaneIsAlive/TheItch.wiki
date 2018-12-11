@@ -55,7 +55,7 @@ There are two versions of the _SendParticlesTo_ method:
 
 `void SendParticlesTo(Transform target, int minNum)` and `void SendParticlesTo(MovingObject target, int minNum)`
 
-The first Transform version sets `moving = false` the **stillTarget** while the second MovingObject version sets `moving = false` and the **movingTarget**. 
+The first Transform version sets `moving = false` and the **stillTarget** while the second MovingObject version sets `moving = false` and the **movingTarget**. 
 
 They both set `sending = true` and emit particles `part.Emit(minNum * particleMultiplier);`
 
