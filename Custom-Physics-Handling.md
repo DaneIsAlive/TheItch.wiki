@@ -1,7 +1,7 @@
 Based off [Unity 2D Platformer Character Controller Tutorial](https://www.youtube.com/watch?v=wGI2e3Dzk_w&t=9s) but heavily modified for specific use
 
 ## Why create custom physics?
-I was experimenting with the Unity Physics System but I was having trouble understanding how it worked and getting it to work properly. I was also interested in learning how collision checking might be done and building it myself seemed like much more fun than scrolling through the Unity documentation. 
+I was experimenting with the Unity Physics System but I was having trouble understanding how it worked and getting it to work properly. I was also interested in learning how collision handling might be done and building it myself seemed like much more fun than scrolling through the Unity documentation. 
 
 ## General Concept
 I actually do two collision checks every frame; a gravity (vertical) and movement (horizontal) check. This helps with determining if the object is grounded as well as with handling corners and sloped surfaces. All the collisions are calculated in FixedUpdate. 
@@ -11,6 +11,8 @@ For each check, a Rigidbody2D cast is made in the direction of the moving vector
 The collision data is output to a RaycastHit2D array which will get looped through. A max move distance is also passed in that has the magnitude of the move vector clamped to the max Gravity or Movement speeds.
 
 `numCollisions = rb2D.Cast(moveVector, filter, hits, distance);`
+
+See: [Unity Rigidbody2D.Cast](https://docs.unity3d.com/ScriptReference/Rigidbody2D.Cast.html), [Unity ContactFilter2D](https://docs.unity3d.com/ScriptReference/ContactFilter2D.html), [Unity RaycastHit2D](https://docs.unity3d.com/ScriptReference/RaycastHit2D.html)
 
 The cast returns the number of collisions that actually occurred (usually 0-2) that will hill be the condition for stopping iterating over the collision data.
 
@@ -24,7 +26,7 @@ If the distance to that collision is shorter than the current distance, the shor
 `distance = hits[i].distance < distance ? hits[i].distance : distance;`
 
 ### Move to collide 
-Finally the Rigidbody2D is moved the shortest distance found minus a small buffer to prevent overlap
+Finally, the Rigidbody2D is moved the shortest distance found minus a small buffer to prevent overlap
 
 `rb2D.position += moveVector.normalized * (distance - buffer);`
 
