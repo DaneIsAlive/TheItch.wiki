@@ -10,6 +10,24 @@ The regular emission is as simple as calling Play and Stop on the ParticleSystem
 Identical to the Regular Emission but with a greater initial speed and a much stronger noise function. Emission and movement are controlled almost entirely through a script. 
 
 ## How to Explode
+### Fields related to the particle system
+
+`ParticleSystem part;`Reference to the ParticleSystem Component 
+
+`ParticleSystem.Particle[] particles;` Array of all the particles being controlled. Assigned to an empty array with length part.main.maxParticles in Awake().
+
+`int sentParticles` Keeps track of how many particles still need to reach the target 
+
+`bool sending;` True when the particles are being sent to the target
+
+### Fields related to the target
+`Vector2 target` current worldspace position of the target
+
+`bool moving` True when the target is a moving target
+
+`Transform stillTarget` Target Transform when moving == false
+
+`MovingObject movingTarget` (Contains move velocity information) Target MovingObject when moving == true
 
 
 
