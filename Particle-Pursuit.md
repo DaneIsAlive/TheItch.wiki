@@ -57,7 +57,9 @@ There are two versions of the _SendParticlesTo_ method:
 
 The first Transform version sets `moving = false` the **stillTarget** while the second MovingObject version sets `moving = false` and the **movingTarget**. 
 
-They both set `sending = true`, increase `sentParticles += minNum * particleMultiplier;`, and emit particles `part.Emit(minNum * particleMultiplier);`
+They both set `sending = true` and emit particles `part.Emit(minNum * particleMultiplier);`
+
+`sentParticles += minNum * particleMultiplier;` is also **increased** in order to account for a second explosion occurring while existing particles are still seeking
 
 See: [Unity ParticleSystem.Emit()](https://docs.unity3d.com/ScriptReference/ParticleSystem.Emit.html)
 
@@ -67,7 +69,7 @@ See: [Unity ParticleSystem.Emit()](https://docs.unity3d.com/ScriptReference/Part
 #### Setup 
 After checking if `sending == true` it makes sure the particle system is playing `if (part.isPaused) { part.Play(); }`
 
-the Vector2 target is set by either the `stillTarget.transform.position` or by `movingTarget.transform.position + (Vector3)movingTarget.MoveVelocity' This allow the particles to pursue the **future position** of a moving target
+the Vector2 target is set by either the `stillTarget.transform.position` or by `movingTarget.transform.position + (Vector3)movingTarget.MoveVelocity' This allows the particles to **pursue** the future position of a moving target and **seek** the current position of a still target
 
 `part.GetParticles(particles)` is then used to get the particle data and return the number of active particles which are then looped over. `part.particleCount` would have also worked for getting the number of particles but doesn't give access to the individual particles. 
 
