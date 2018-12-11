@@ -1,4 +1,3 @@
-# Custom Physics 
 Based off [Unity 2D Platformer Character Controller Tutorial](https://www.youtube.com/watch?v=wGI2e3Dzk_w&t=9s) but heavily modified for specific use
 
 ## Why create custom physics?
