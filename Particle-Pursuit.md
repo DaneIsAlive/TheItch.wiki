@@ -19,8 +19,12 @@ See: [Unity ParticleSystem](https://docs.unity3d.com/ScriptReference/ParticleSys
 ### Regular 
 The regular emission is as simple as calling Play and Stop on the ParticleSystemwhen the mouse is being clicked. These particles are emitted from a circle at a random angle and collide with the player; this causes the subtle effect of the player pushing particles out of the way. The particles also fade in and out slightly and have a small noise function. All this is controlled in the inspector through the ParticleSystem Component 
 
+![Regular](http://g.recordit.co/Lk3G9nhvDX.gif)
+
 ### Explosion 
 Identical to the Regular Emission but with a greater initial speed and a much stronger noise function. Emission and movement are controlled almost entirely through a script. 
+
+![Explosion](http://g.recordit.co/eS6F3fFKG4.gif)
 
 ## How to Explode
 ### Fields related to the particle system
@@ -74,7 +78,9 @@ That move vector is then used to calculate a new `particle.velocity += ((moveVec
 
 See: [Reynolds Algorithms](https://www.red3d.com/cwr/steer/)
 
-when the particle is close enough to the target it's `particle.remainingLifetime = 0;` and `particle.velocity = Vector3.zero;`. sent particles is also decremented to keep track of how many particles have arrived. This effectivly removes the particle from the system. 
+when the particle is close enough to the target it's `particle.remainingLifetime = 0;` and `particle.velocity = Vector3.zero;`. sent particles is also decremented to keep track of how many particles have arrived. This effectivly removes the particle from the system.
+
+![Moving Target](http://g.recordit.co/YrsCwXDvCx.gif) 
 
 #### Final steps 
 In order to apply the changes to the individual particle it must be assigned back into `particles[i] = particle;`
