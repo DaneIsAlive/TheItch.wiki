@@ -14,3 +14,6 @@ In order to get collected items to easily enter/exit the inventory, utilize the 
 
 ### Set Position
 Called from both Awake and a Set Method. Calculates where the UI element should be.
+
+The first step is to find the `cameraHeight = MainCamera.GetComponent<BaseCamera>().CamHeight` and 
+`cameraWidth = MainCamera.GetComponent<BaseCamera>().CamWidth`. The base camera is the base class for every version of the camera I created and calculates `camWidth = ppc.refResolutionX / (2.0f * pixelsPerUnit)` and `height = ppc.refResolutionY / (2.0f * pixelsPerUnit)` (ppc : Pixel Perfect Camera Component) .
