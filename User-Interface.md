@@ -16,4 +16,28 @@ In order to get collected items to easily enter/exit the inventory, utilize the 
 Called from both Awake and a Set Method. Calculates where the UI element should be.
 
 The first step is to find the `cameraHeight = MainCamera.GetComponent<BaseCamera>().CamHeight` and 
-`cameraWidth = MainCamera.GetComponent<BaseCamera>().CamWidth`. The base camera is the base class for every version of the camera I created and calculates `camWidth = ppc.refResolutionX / (2.0f * pixelsPerUnit)` and `height = ppc.refResolutionY / (2.0f * pixelsPerUnit)` (ppc : Pixel Perfect Camera Component) .
+`cameraWidth = MainCamera.GetComponent<BaseCamera>().CamWidth`. The base camera is the base class for every version of the camera I created and calculates `camWidth = ppc.refResolutionX / (2.0f * pixelsPerUnit)` and `camHeight = ppc.refResolutionY / (2.0f * pixelsPerUnit)` (ppc : Pixel Perfect Camera Component).
+
+Next, the position of the element is set to have the same x and y position of the camera while maintaining it's z position. 
+
+Then 2 `switch(anchor)`'s are used to properly the element vertically and horizontally based on the camera dimensions and individual offsets. For example the Heartrate meter is anchored in the top left of the screen with an offset of 1 unit right and 1 unit down: 
+
+```
+case Anchor.topLeft:
+case Anchor.middleLeft:
+case Anchor.bottomLeft:
+   transform.position += Vector3.right * (-cameraWidth + offset.x);
+   break;
+```
+
+```
+case Anchor.topLeft:
+case Anchor.topCenter:
+case Anchor.topRight:
+   transform.position += Vector3.up * (cameraHeight + offset.y);
+   break;
+```
+
+Finally snap to pixel if selected. The nearest pixel-perfect position is calculated with the following formula applied to the current X and Y positions. 
+`pixelSize = 1.0f / pixelsPerUnit`
+`return origional - (origional % pixelSize) + (origional % pixelSize > pixelSize / 2 ? pixelSize : 0)`
