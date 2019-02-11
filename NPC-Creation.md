@@ -26,5 +26,5 @@ With the original player animations, I created a base NPC [Animator Controller](
 
 ![Boppin](https://people.rit.edu/dms7827/images/TheItch/Boppin.gif)
 
-##Not Mario
+## Not Mario
 ![not mario](https://people.rit.edu/dms7827/images/TheItch/notMario.png)
