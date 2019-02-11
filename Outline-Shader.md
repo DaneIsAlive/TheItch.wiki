@@ -1,5 +1,7 @@
 Outlines became a necessary feature when I started to include NPC's with similar skin tones into the game. The effect helped a lot with contrasting the player and other NPC's. 
 
+This also afforded me the option of changing the color of the outline without having to edit every sprite as well as at runtime.
+
 ## Google It
 The shader was heavily based off [this tutorial](https://www.youtube.com/watch?v=vqDOirux0Es) by [Dapper Dino - Coding Tutorials](https://www.youtube.com/channel/UCjCpZyil4D8TBb5nVTMMaUw) on YouTube. 
 
