@@ -1,5 +1,3 @@
-
-
 ## Concept
 
 I started the NPC design process by not so quickly sketching out 36 possible characters that I could possibly include in the main basophil town area. Trying to come up with unique hairstyles that still looked believable was probably the hardest part, but I really like how most of them turned out.
@@ -28,3 +26,5 @@ With the original player animations, I created a base NPC [Animator Controller](
 
 ![Boppin](https://people.rit.edu/dms7827/images/TheItch/Boppin.gif)
 
+##Not Mario
+![not mario](https://people.rit.edu/dms7827/images/TheItch/notMario.png)
