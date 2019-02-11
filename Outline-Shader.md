@@ -10,9 +10,9 @@ After completing the tutorial I then modified the shader to be an outline shader
 ## Logic
 I don't know a lot about the specifics of how this works, but essentially the shader is looking at the alpha value of adjacent pixels.
 
-The shader then adds those alpha values up clamped between 0 and 1 and rounded up. This means that if any adjacent pixel has an alpha greater than zero, the value is 1. 
+The shader then adds those alpha values up clamped between 0 and 1 and rounded up. This means that if ANY adjacent pixel has an alpha greater than zero, the value is 1. 
 
-After that, it subtracts the rounded up value of the current pixel. If the new value is still 1, That pixel is part of the outline. This is because solid pixel with solid neighbors will negate to 0 and not be highlighted while a transparent pixel with solid neighbors will remain at 1 and be highlighted. 
+After that, it subtracts the rounded up alpha value of the current pixel. If the new value is still 1, That pixel is part of the outline. This is because a solid pixel with solid neighbors will negate to 0 and not be highlighted while a transparent pixel with solid neighbors will remain at 1 and be highlighted. Any pixel with all transparent neighbors is also not part of the outline
 
 ## Sprite Padding
 
