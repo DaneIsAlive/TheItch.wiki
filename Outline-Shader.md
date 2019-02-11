@@ -24,7 +24,7 @@ The only problem I had left was that the player filled the 16x16 sprite and ther
 
 Apologies for the highly unoptimized and uncommented code.
 
-`
+```
 Shader "Hidden/PixelOutline3"
 {
 	Properties
@@ -127,4 +127,4 @@ Shader "Hidden/PixelOutline3"
 		}
 }
 
-`
+```
